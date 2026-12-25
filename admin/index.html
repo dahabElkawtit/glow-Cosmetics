@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard · Glow Admin</title>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="admin-body" data-page="dashboard">
+  <div class="admin-shell">
+    <aside class="side">
+      <a class="logo" href="../index.html">Glow <em>Admin</em></a>
+      <nav>
+        <a class="is-active" href="index.html">Dashboard</a>
+        <a href="products.html">Products</a>
+        <a href="orders.html">Orders</a>
+        <a href="clients.html">Clients</a>
+        <a href="messages.html">Messages</a>
+      </nav>
+      <button type="button" id="admin-logout" class="btn btn-ghost">Log out</button>
+      <a class="side-shop" href="../index.html">View the shop</a>
+    </aside>
+    <section class="admin-content">
+      <header class="admin-top">
+        <p class="eyebrow">Glow Cosmetics</p>
+        <h1>Dashboard</h1>
+        <p>Statistiques et stocks synchronisés depuis Supabase.</p>
+      </header>
+      <div id="quick-actions" class="quick-actions"></div>
+      <div id="stats" class="stat-grid"></div>
+
+      <section class="panel" id="analytics">
+        <div class="panel-head">
+          <h2>Ventes des 7 derniers jours</h2>
+        </div>
+        <p class="muted" id="period-note">Chiffre d’affaires des commandes confirmées et livrées.</p>
+        <div class="filters analytics-period-filters" id="chart-period-filters" role="group" aria-label="Période des statistiques" data-active-period="week">
+          <button type="button" class="chip" data-chart-period="day">Jour</button>
+          <button type="button" class="chip is-on" data-chart-period="week" aria-pressed="true">Semaine</button>
+          <button type="button" class="chip" data-chart-period="month">Mois</button>
+          <button type="button" class="chip" data-chart-period="year">Année</button>
+          <button type="button" class="chip" data-chart-period="custom">Personnalisée</button>
+        </div>
+        <div class="custom-date-range is-hidden" id="custom-date-range">
+          <label>Du <input type="date" id="chart-date-start"></label>
+          <label>Au <input type="date" id="chart-date-end"></label>
+          <button type="button" class="btn btn-small" id="apply-chart-range">Appliquer</button>
+        </div>
+        <p class="form-error is-hidden" id="chart-range-error" role="alert"></p>
+        <p class="chart-period-summary" id="chart-period-summary" aria-live="polite"></p>
+        <div class="panel-head chart-head"><h3 id="chart-title">Chiffre d’affaires journalier</h3></div>
+        <div id="chart" class="chart" role="img" aria-label="Sales chart"></div>
+      </section>
+
+      <div class="dash-grid">
+        <section class="panel">
+          <h2>Top-selling products</h2>
+          <p class="muted" id="top-products-note"></p>
+          <div id="top-products"></div>
+        </section>
+        <section class="panel">
+          <h2>Top customers</h2>
+          <p class="muted" id="top-clients-note"></p>
+          <div id="top-clients"></div>
+        </section>
+      </div>
+
+      <div class="dash-grid">
+        <section class="panel">
+          <h2>Orders by status</h2>
+          <div id="status-breakdown" class="status-breakdown-list"></div>
+        </section>
+        <section class="panel">
+          <h2>Stock alerts</h2>
+          <div id="stock-alerts"></div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Recent orders</h2>
+          <a class="text-btn" href="orders.html">See all orders</a>
+        </div>
+        <div id="recent-orders"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Latest messages</h2>
+          <a class="text-btn" href="messages.html">Open messages</a>
+        </div>
+        <div id="latest-messages"></div>
+      </section>
+
+    </section>
+  </div>
+  <script>window.GLOW_ROOT = "..";</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

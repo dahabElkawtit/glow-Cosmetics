@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout · Glow Cosmetics</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="checkout">
+  <div id="site-header"></div>
+  <main class="page">
+    <div class="page-wrap">
+      <p class="eyebrow">Checkout</p>
+      <h1>Your details</h1>
+      <div id="checkout-empty" class="empty-card is-hidden">
+        <h2>Your cart is empty</h2>
+        <p>Add a product before checkout.</p>
+        <a class="btn" href="index.html#shop">Shop now</a>
+      </div>
+      <div id="checkout-layout" class="checkout-grid">
+        <div>
+          <section id="auth-gate" class="gate is-hidden">
+            <h2>Log in to place your order</h2>
+            <p>You need an account to order, so you can follow your order status in your order history.</p>
+            <div class="row-actions">
+              <a class="btn" href="login.html?next=checkout.html">Log in</a>
+              <a class="btn btn-ghost" href="signup.html?next=checkout.html">Sign up</a>
+            </div>
+          </section>
+          <section id="admin-gate" class="gate is-hidden">
+            <h2>Admin account</h2>
+            <p>Admins cannot place orders. Log out, then use a client account.</p>
+          </section>
+          <form id="checkout-form" class="form is-hidden">
+            <p id="ordering-as" class="form-note is-hidden"></p>
+            <label>Name
+              <input name="name" type="text" autocomplete="name" required />
+            </label>
+            <label>Phone
+              <input name="phone" type="tel" autocomplete="tel" placeholder="06 12 34 56 78 or +212 6 12 34 56 78" inputmode="tel" required />
+            </label>
+            <label>City
+              <input name="city" type="text" autocomplete="address-level2" placeholder="Casablanca" required />
+            </label>
+            <label>Delivery address
+              <input name="address" type="text" autocomplete="street-address" placeholder="Street, number, neighborhood" required />
+            </label>
+            <p class="form-note">Payment on delivery (cash).</p>
+            <p id="form-error" class="form-error is-hidden" role="alert"></p>
+            <button class="btn" type="submit">Place order</button>
+          </form>
+          <div id="thanks" class="thanks is-hidden"></div>
+        </div>
+        <aside id="order-summary" class="summary">
+          <h2>Order</h2>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script>window.GLOW_ROOT = ".";</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

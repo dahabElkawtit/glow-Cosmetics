@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Products · Glow Admin</title>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="admin-body" data-page="admin-products">
+  <div class="admin-shell">
+    <aside class="side">
+      <a class="logo" href="../index.html">Glow <em>Admin</em></a>
+      <nav>
+        <a href="index.html">Dashboard</a>
+        <a class="is-active" href="products.html">Products</a>
+        <a href="orders.html">Orders</a>
+        <a href="clients.html">Clients</a>
+        <a href="messages.html">Messages</a>
+      </nav>
+      <button type="button" id="admin-logout" class="btn btn-ghost">Log out</button>
+      <a class="side-shop" href="../index.html">View the shop</a>
+    </aside>
+    <section class="admin-content">
+      <header class="admin-top">
+        <p class="eyebrow">Catalog</p>
+        <h1>Products</h1>
+      </header>
+      <section class="panel">
+        <h2 id="form-title">Add a product</h2>
+        <form id="product-form" class="form grid-form">
+          <label>Nom du produit
+            <input name="name" type="text" required />
+          </label>
+          <label>Prix en MAD
+            <input name="price" type="number" min="1" step="0.01" required />
+          </label>
+          <label>Prix promotionnel en MAD (facultatif)
+            <input name="promo" type="number" min="0" step="0.01" placeholder="Laisser vide sans promotion" />
+          </label>
+          <label>Fin de la promotion (facultatif)
+            <input name="promo_ends_at" type="datetime-local" />
+          </label>
+          <label>Catégorie
+            <select name="category">
+            </select>
+          </label>
+          <label>Quantité en stock
+            <input name="stock" type="number" min="0" step="1" value="10" required />
+          </label>
+          <label class="best-seller-field"><input name="best_seller" type="checkbox" /><span>Meilleure vente</span></label>
+          <label>Photos du produit (plusieurs images)
+            <input id="image-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple />
+          </label>
+          <label class="full">Description courte
+            <input name="description" type="text" placeholder="Décrivez le produit en quelques mots" />
+          </label>
+          <div class="full image-box">
+            <div id="image-preview-list" class="image-preview-grid" aria-live="polite"></div>
+            <p class="form-note">Ajoutez plusieurs photos. Elles seront affichées dans la galerie de la fiche produit. Chaque image doit faire 5 Mo maximum.</p>
+          </div>
+          <p id="form-error" class="form-error is-hidden full" role="alert"></p>
+          <div class="full row-actions">
+            <button class="btn" type="submit" id="submit-btn">Ajouter le produit</button>
+            <button class="btn btn-ghost is-hidden" type="button" id="cancel-edit">Annuler la modification</button>
+          </div>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Tous les produits</h2>
+        <div class="filter-bar" id="product-filter-bar"></div>
+        <p class="muted" id="product-count"></p>
+        <div id="product-list"></div>
+      </section>
+    </section>
+  </div>
+  <script>window.GLOW_ROOT = "..";</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

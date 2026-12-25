@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Log in · Glow Cosmetics</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="login">
+  <div id="site-header"></div>
+  <main class="auth-layout">
+    <section class="auth-story">
+      <p class="eyebrow">Client account</p>
+      <h1>Welcome back.</h1>
+      <p>Connectez-vous pour suivre vos commandes et retrouver votre compte.</p>
+    </section>
+    <section class="auth-card">
+      <form id="login-form" class="form">
+        <h1>Connexion</h1>
+        <label>Adresse e-mail
+          <input name="identifier" type="email" autocomplete="username" required />
+        </label>
+        <label>Mot de passe
+          <input name="password" type="password" autocomplete="current-password" required />
+        </label>
+        <p class="form-link-row"><a id="forgot-password-link" href="#forgot-password" aria-controls="forgot-password-form" aria-expanded="false">Mot de passe oublié ?</a></p>
+        <p id="form-error" class="form-error is-hidden" role="alert"></p>
+        <button class="btn" type="submit">Se connecter</button>
+        <p class="form-note">Nouveau compte ? <a id="signup-link" href="signup.html">Créer un compte</a></p>
+      </form>
+      <form id="forgot-password-form" class="form auth-secondary-form is-hidden">
+        <button type="button" class="auth-back-link" data-forgot-back>← Retour à la connexion</button>
+        <p class="eyebrow">Récupération du compte</p>
+        <h1>Réinitialiser le mot de passe</h1>
+        <p>Indiquez l’adresse associée à votre compte. Nous vous enverrons un lien sécurisé pour choisir un nouveau mot de passe.</p>
+        <label>Adresse e-mail
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <p id="forgot-password-error" class="form-error is-hidden" role="alert"></p>
+        <button class="btn" type="submit">Envoyer le lien</button>
+        <p class="form-note">Pour votre sécurité, la confirmation ne révèle pas si l’adresse est associée à un compte.</p>
+      </form>
+      <section id="forgot-password-success" class="reset-password-status is-hidden" aria-live="polite">
+        <p class="eyebrow">Vérifiez votre boîte e-mail</p>
+        <h2 id="forgot-password-success-title" tabindex="-1">Consultez votre messagerie</h2>
+        <p>Si un compte correspond à <strong id="forgot-password-email"></strong>, un lien de réinitialisation vient d’être envoyé. Vérifiez aussi vos courriers indésirables.</p>
+        <button type="button" class="btn btn-ghost" data-forgot-back>Retour à la connexion</button>
+      </section>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script>window.GLOW_ROOT = ".";</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
